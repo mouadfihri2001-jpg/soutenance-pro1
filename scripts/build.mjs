@@ -41,6 +41,8 @@ await writeFile('dist/accompagnement.html', campaignHtml.replaceAll('assets/', '
 await cp('public/accompagnement/assets', 'dist/accompagnement/assets', { recursive: true });
 await buildCampaignMedia();
 await checkCampaignAssets(campaignHtml);
+// French intake shares the existing media library. It has no application or billing code.
+await cp('public/fr', 'dist/fr', { recursive: true });
 await writeFile('dist/index.html', html.replace('<!-- SEO_DEPLOYMENT_META -->',seo).replace('<!-- HOME_DISCOVERY -->',renderHomeDiscovery()).replace('<!-- PRODUCT_DEMO -->',renderProductDemo()).replace('<!-- START_HUB -->',renderStartHub()));
 for(const page of pages){const file=`dist/${page.slug}.html`;await mkdir(dirname(file),{recursive:true});await writeFile(file,renderPage(page,context));}
 await writeFile('dist/guides.html',renderGuides(context));
@@ -84,3 +86,4 @@ await build({
   target: ['es2022'], entryNames: '[name]', chunkNames: 'chunk-[hash]',
   legalComments: 'eof'
 });
+
