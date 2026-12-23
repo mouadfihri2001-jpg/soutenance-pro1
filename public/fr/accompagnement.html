@@ -365,9 +365,9 @@ header .outline{white-space:nowrap}
   <div class="scene">
    <div class="sheet" aria-hidden="true"><img alt="" width="384" src="/accompagnement/assets/video/project-25.jpg"></div>
    <svg class="spark" viewBox="0 0 90 90" aria-hidden="true"><path d="M23 16 43 43M60 7 59 32M7 56 33 62"/></svg>
-   <button type="button" class="clip" data-video="/fr/media/pfe-motion.mp4" aria-label="Lire la présentation en français, vidéo de 12 secondes">
+   <button type="button" class="clip" data-video="/fr/media/rapport-stage-25s.mp4" aria-label="Lire la présentation en français, vidéo de 25 secondes">
     <img alt="" width="540" height="960" src="/fr/media/pfe-face-camera.jpg" fetchpriority="high">
-    <span class="playline"><span class="play"><svg aria-hidden="true"><use href="#triangle"/></svg></span><span>Voir la présentation<small>En français · 0:12</small></span></span>
+    <span class="playline"><span class="play"><svg aria-hidden="true"><use href="#triangle"/></svg></span><span>Voir la présentation<small>En français · 0:25</small></span></span>
    </button>
    <svg class="swoop" viewBox="0 0 142 96" aria-hidden="true"><path d="M135 7C140 61 79 81 81 46C82 18 137 69 19 78M32 61 14 78l21 12"/></svg>
   </div>
@@ -652,11 +652,11 @@ header .outline{white-space:nowrap}
  all('[data-video]').forEach(btn=>btn.onclick=()=>{
    const intro=btn.classList.contains('clip');
    $('#mediaTitle').textContent=intro?'Rédaction de PFE et rapport de stage':btn.querySelector('strong').textContent;
-   caption.textContent=intro?'Soutenance Pro · Présentatrice virtuelle générée par IA.':'Extrait vidéo sans son. '+btn.querySelector('.explain').textContent;
+   caption.textContent=intro?'Soutenance Pro · Présentatrice et voix off générées par IA.':'Extrait vidéo sans son. '+btn.querySelector('.explain').textContent;
    video.poster=btn.querySelector('img').getAttribute('src');video.muted=!intro;
    video.replaceChildren();
    if(intro){
-     const t=document.createElement('track');t.kind='captions';t.label='Français';t.srclang='fr';t.src='/fr/media/pfe-face-camera.vtt';video.append(t);
+     const t=document.createElement('track');t.kind='captions';t.label='Français';t.srclang='fr';t.src='/fr/media/rapport-stage-25s.vtt';video.append(t);
    }
    video.src=btn.dataset.video;dialog.showModal();
    video.play().catch(()=>{if(!video.error&&dialog.open)caption.textContent='Appuyez sur le bouton de lecture pour démarrer la vidéo.'});
