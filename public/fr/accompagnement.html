@@ -390,6 +390,19 @@ header .outline{white-space:nowrap}
  .hero-fee svg{display:none}
  .hero-fee a{font-size:14px}
 }
+
+#measure{background:#f0f7f2;border-bottom:1px solid var(--line)}
+#measure .wrap{display:flex;align-items:center;gap:20px;justify-content:space-between;padding:14px 0}
+#measure p{max-width:745px;font-size:14px;color:#264639}
+#measure .row{flex:none}
+#measure button.outline,.prefs .btn{min-width:105px}
+#measure .textlink{display:inline;text-align:left}
+@media(max-width:850px){
+ #measure .wrap{display:block}
+ #measure p{line-height:1.44}
+ #measure .row{margin-top:10px;width:100%}
+ #measure button.outline{flex:1;min-height:43px;padding:9px}
+}
 </style>
 </head>
 <body>
@@ -413,6 +426,15 @@ header .outline{white-space:nowrap}
   <a class="btn outline" href="https://wa.me/212680241471" target="_blank" rel="noopener noreferrer" data-direct aria-label="Une question ? Écrivez-nous sur WhatsApp"><svg aria-hidden="true"><use href="#wa"/></svg><span><span class="long">Une question ? </span>Écrivez-nous</span></a>
  </div>
 </header>
+<aside id="measure" aria-label="Votre choix de mesure publicitaire" hidden>
+ <div class="wrap">
+  <p>Avec votre accord, Google Ads utilise des cookies pour mesurer les clics vers WhatsApp, sans le texte de vos messages. Vous pouvez refuser et continuer. <button class="textlink" type="button" id="aboutMeasure">En savoir plus</button></p>
+  <div class="row">
+   <button type="button" class="btn outline" id="refuseMeasure">Refuser</button>
+   <button type="button" class="btn outline" id="acceptMeasure">Accepter</button>
+  </div>
+ </div>
+</aside>
 <main>
 <section class="hero">
  <div class="wrap lead">
@@ -604,7 +626,7 @@ header .outline{white-space:nowrap}
 <footer>
  <div class="wrap">
   <div><strong>Soutenance Pro</strong> · +212 680 241 471<p>Aucune note ni validation n’est garantie.</p></div>
-  <div class="row"><a href="https://soutenancepro.com/">La plateforme</a><a href="https://soutenancepro.com/confidentialite">Confidentialité</a><button type="button" id="settings">Mesure d’audience</button><a class="btn" href="#projet">Demander un devis</a></div>
+  <div class="row"><a href="https://soutenancepro.com/">La plateforme</a><a href="https://soutenancepro.com/confidentialite">Confidentialité</a><button type="button" id="settings">Mesure et cookies</button><a class="btn" href="#projet">Demander un devis</a></div>
  </div>
 </footer>
 <dialog id="player" aria-labelledby="mediaTitle">
@@ -613,9 +635,10 @@ header .outline{white-space:nowrap}
  <p id="mediaText"></p>
 </dialog>
 <dialog id="privacy" aria-labelledby="privacyTitle">
- <div class="dialog-head"><h2 id="privacyTitle">Mesure d’audience</h2><button class="close" type="button" aria-label="Fermer les préférences"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+ <div class="dialog-head"><h2 id="privacyTitle">Mesure et cookies</h2><button class="close" type="button" aria-label="Fermer les préférences"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
  <div class="prefs">
-  <p>La mesure est désactivée par défaut. Si vous l’autorisez, cette page comptabilise le début et la fin du questionnaire ainsi que les clics vers WhatsApp, sans le contenu de vos réponses. Votre choix vaut pour cette visite et peut être modifié ici.</p>
+  <p>La mesure est désactivée par défaut. Avec votre accord, Google Ads peut enregistrer un identifiant publicitaire dans un cookie et associer votre clic vers WhatsApp à une annonce. Les réponses du formulaire et le texte du message ne sont pas transmis à Google Ads. La personnalisation publicitaire est désactivée.</p>
+  <p style="margin-top:10px">Le début et la fin du questionnaire sont signalés localement. Sur la page d’une annonce, une référence de campagne peut apparaître dans le brouillon WhatsApp après accord. Vous pouvez la retirer. Votre choix vaut pour cette visite. Modifiez-le dans « Mesure et cookies » en bas de page. <a href="https://policies.google.com/technologies/partner-sites?hl=fr" target="_blank" rel="noopener noreferrer">Utilisation des données par Google</a>.</p>
   <div class="row"><button type="button" class="btn outline" id="deny">Refuser</button><button type="button" class="btn outline" id="allow">Autoriser</button></div>
   <p id="preference" role="status"></p>
  </div>
@@ -628,21 +651,76 @@ header .outline{white-space:nowrap}
  const nature=$('#nature'),volume=$('#volume'),progress=$('#avancement'),hint=$('#quoteHint');
  const manual=$('#manual'), status=$('#copyStatus');
  let step=1, began=false, complete=false, consent=false, message='';
- // No third-party tag on this page. Accept only explicit consent, never queue earlier interactions.
+ const adsId='AW-18598619084',conversionTarget=adsId+'/05YSCIy7yNIdEMzPwaRF';
+ const query=new URLSearchParams(location.search);
+ const stageAd=query.get('utm_source')==='google' && query.get('utm_medium')==='cpc' && query.get('utm_campaign')==='sp_fr_rapport_stage';
+ const panel=$('#measure'),preferences=$('#privacy');
+ // A separate command queue keeps local form events out of the advertising tag.
+ let requested=false,converted=false;
+ const denied={ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'};
+ function googleCommand(){(window.spAdsQueue=window.spAdsQueue||[]).push(arguments)}
+ function allowMeasurement(){
+   window['ga-disable-'+adsId]=false;
+   if(!requested){
+     googleCommand('consent','default',denied);
+     googleCommand('set','allow_ad_personalization_signals',false);
+     googleCommand('set','allow_google_signals',false);
+     googleCommand('js',new Date());
+   }
+   googleCommand('consent','update',{...denied,ad_storage:'granted',ad_user_data:'granted'});
+   if(requested)return;
+   requested=true;
+   const landing=new URL(location.origin+location.pathname);
+   for(const key of ['gclid','gbraid','wbraid','gad_source','gad_campaignid']){
+     const value=query.get(key);
+     if(value && /^[a-zA-Z0-9._~-]{1,512}$/.test(value))landing.searchParams.set(key,value);
+   }
+   googleCommand('config',adsId,{send_page_view:false,allow_enhanced_conversions:false,
+     allow_ad_personalization_signals:false,page_location:landing.href,page_referrer:'',
+     cookie_prefix:'spfr',cookie_domain:location.hostname,cookie_path:'/fr',cookie_expires:2592000});
+   const script=document.createElement('script');script.async=true;
+   script.src='https://www.googletagmanager.com/gtag/js?id='+adsId+'&l=spAdsQueue';
+   script.referrerPolicy='no-referrer';document.head.appendChild(script);
+ }
+ function revokeMeasurement(){
+   window['ga-disable-'+adsId]=true;
+   all('[data-direct]').forEach(link=>link.href='https://wa.me/212680241471');
+   if(!requested)return;
+   googleCommand('consent','update',denied);
+   for(const item of document.cookie.split(';')){
+     const key=item.split('=')[0].trim();
+     if(!/^_?spfr[_a-z0-9]*$/i.test(key))continue;
+     for(const path of ['/fr','/'])document.cookie=key+'=; Max-Age=0; Path='+path+'; SameSite=Lax; Secure';
+   }
+ }
  window.spSetAnalyticsConsent=value=>{
    consent=value===true;
+   panel.hidden=true;
    $('#preference').textContent=consent?'Mesure autorisée pour cette visite.':'Mesure désactivée.';
+   if(consent)allowMeasurement();else revokeMeasurement();
  };
- window.spSetAnalyticsConsent(false);
+ $('#preference').textContent='Mesure désactivée.';
+ panel.hidden=!(stageAd || ['gclid','gbraid','wbraid'].some(k=>query.has(k)));
  function track(event,origin){
    if(!consent)return;
    const layer=window.dataLayer=window.dataLayer||[];
    if(Array.isArray(layer))layer.push(origin?{event,origin}:{event});
+   if(event==='sp_whatsapp_click' && !converted){
+     converted=true;
+     googleCommand('event','conversion',{send_to:conversionTarget});
+   }
  }
- $('#settings').onclick=()=>$('#privacy').showModal();
- $('#allow').onclick=()=>window.spSetAnalyticsConsent(true);
- $('#deny').onclick=()=>window.spSetAnalyticsConsent(false);
- all('[data-direct]').forEach(a=>a.onclick=()=>track('sp_whatsapp_click','direct'));
+ function draft(){
+   return message+(consent&&stageAd?'\n\nRéf. SP-FR-STAGE':'');
+ }
+ $('#settings').onclick=$('#aboutMeasure').onclick=()=>preferences.showModal();
+ $('#allow').onclick=$('#acceptMeasure').onclick=()=>window.spSetAnalyticsConsent(true);
+ $('#deny').onclick=$('#refuseMeasure').onclick=()=>window.spSetAnalyticsConsent(false);
+ all('[data-direct]').forEach(a=>a.onclick=()=>{
+   if(consent&&stageAd)a.href='https://wa.me/212680241471?text='+encodeURIComponent('Bonjour Soutenance Pro, je souhaite des informations sur le rapport de stage.\n\nRéf. SP-FR-STAGE');
+   else a.href='https://wa.me/212680241471';
+   track('sp_whatsapp_click','direct');
+ });
  all('a[href="#projet"]').forEach(a=>a.addEventListener('click',()=>{
    requestAnimationFrame(()=>$('.step:not([hidden]) h2').focus({preventScroll:true}));
  }));
@@ -749,18 +827,18 @@ header .outline{white-space:nowrap}
  $('#whatsapp').onclick=()=>{
    if(step!==3||!message)return;
    track('sp_whatsapp_click','questionnaire');
-   const target='https://wa.me/212680241471?text='+encodeURIComponent(message);
+   const target='https://wa.me/212680241471?text='+encodeURIComponent(draft());
    status.textContent='Si WhatsApp ne s’ouvre pas, copiez le récapitulatif et collez-le dans votre conversation.';
    window.open(target,'_blank','noopener,noreferrer');
  };
  $('#copy').onclick=async()=>{
    if(!message||step!==3)return;
    try{
-     await navigator.clipboard.writeText(message);
+     await navigator.clipboard.writeText(draft());
      if(step===3){status.textContent='Récapitulatif copié.';manual.hidden=true}
    }catch{
      if(step!==3)return;
-     manual.value=message;manual.hidden=false;manual.focus();manual.select();manual.setSelectionRange(0,message.length);
+     manual.value=draft();manual.hidden=false;manual.focus();manual.select();manual.setSelectionRange(0,manual.value.length);
      status.textContent='Utilisez la commande « Copier » sur le texte sélectionné ci-dessous.';
    }
  };
