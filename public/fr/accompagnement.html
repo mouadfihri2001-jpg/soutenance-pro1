@@ -330,6 +330,66 @@ header .outline{white-space:nowrap}
  header .wrap{width:calc(100% - 24px)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+
+.hero-fee{margin:-8px 0 25px}
+.hero-fee a{display:inline-flex;flex-wrap:wrap;align-items:center;gap:3px 6px;font-size:16px;font-weight:600;text-decoration:none}
+.hero-fee a:hover{text-decoration:underline}
+.hero-fee b{font:760 20px/1.2 var(--heading);color:var(--dark)}
+.hero-fee svg{transform:rotate(90deg);width:18px}
+#tarifs{border-top:1px solid #e5ede7;padding-block:clamp(38px,4.7vw,68px)}
+#tarifs .eyebrow{margin-bottom:11px}
+.rates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:27px 0 15px}
+.rate{padding:clamp(20px,2.1vw,30px);border-radius:20px;border:1px solid var(--line);display:flex;flex-direction:column;align-items:flex-start;background:white}
+.rate h3{font-size:clamp(21px,2vw,25px);margin-bottom:6px}
+.rate small,.rate p,.phd p{font-size:15px}
+.rate small{color:var(--muted)}
+.rate strong,.phd strong{font:780 clamp(42px,4vw,54px)/1 var(--heading);color:var(--dark);letter-spacing:-.045em;margin:21px 0 7px}
+.rate .btn{margin-top:auto;align-self:stretch}
+.rate p{margin-bottom:24px}
+.rate:first-child{background:var(--dark);color:white;border-color:var(--dark)}
+.rate:first-child strong{color:white}
+.rate:first-child small,.rate:first-child p{color:#d1eade}
+.rate:first-child .btn{background:#fff;color:var(--dark)}
+.rate:first-child .btn:hover{background:#e4f4eb}
+.phd{display:flex;align-items:center;gap:25px;padding:23px clamp(20px,2.1vw,30px);border-radius:18px;background:#f1f8f4}
+.phd div{flex:1}
+.phd p{margin-top:5px}
+.phd strong{font-size:26px;letter-spacing:-.025em;margin:0}
+.terms{display:grid;grid-template-columns:1fr 1fr;gap:6%;margin-top:26px}
+.terms b{color:var(--dark);display:block;margin-bottom:3px}
+.terms p{font-size:15px}
+#quoteHint{padding:13px 16px;background:#eff7f2;color:var(--dark);border-radius:12px;font-size:15px;font-weight:600}
+.fields{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr)}
+.fields select{overflow:hidden;text-overflow:ellipsis}
+@media(max-width:920px){
+ .rates{gap:11px}
+ .rate{padding:17px 14px}
+ .phd{gap:17px}
+ .terms{gap:20px}
+}
+@media(max-width:768px){
+ #tarifs{max-width:570px}
+ .rates,.terms{grid-template-columns:1fr}
+ .rates{margin:22px 0 11px}
+ .rate,.phd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;align-items:center;border-radius:16px;padding:18px}
+ .rate h3,.phd h3{font-size:20px;margin:0;grid-column:1;grid-row:1}
+ .rate strong,.phd strong{font-size:33px;margin:0;grid-column:2;grid-row:1/3;justify-self:end}
+ .phd strong{font-size:20px;grid-row:1}
+ .rate small{grid-row:2}
+ .rate p,.rate .btn,.phd .btn,.phd p{grid-column:1/-1;margin:7px 0 0}
+ .phd div{display:contents}
+ .rate p,.rate small,.phd p{font-size:14px}
+ .phd .btn{margin-top:10px}
+ .hero-fee a{font-size:15px}
+ .hero-fee{margin:-4px 0 19px}
+}
+@media(max-width:370px){
+ .rate,.phd{padding:15px 12px}
+ .rate h3,.phd h3{font-size:18px}
+ .rate strong{font-size:28px}
+ .hero-fee svg{display:none}
+ .hero-fee a{font-size:14px}
+}
 </style>
 </head>
 <body>
@@ -349,7 +409,7 @@ header .outline{white-space:nowrap}
 <header>
  <div class="wrap">
   <a href="https://soutenancepro.com/" class="brand" aria-label="Soutenance Pro, accueil de la plateforme"><img width="56" height="56" alt="" src="/accompagnement/assets/brand-logo.jpg"><span>Soutenance <b>Pro</b></span></a>
-  <nav aria-label="Navigation principale"><a href="#methode">Accompagnement</a><a href="#exemples">Exemples</a><a href="#avis">Avis</a><a href="#questions">FAQ</a></nav>
+  <nav aria-label="Navigation principale"><a href="#tarifs">Tarifs</a><a href="#exemples">Exemples</a><a href="#avis">Avis</a><a href="#questions">FAQ</a></nav>
   <a class="btn outline" href="https://wa.me/212680241471" target="_blank" rel="noopener noreferrer" data-direct aria-label="Une question ? Écrivez-nous sur WhatsApp"><svg aria-hidden="true"><use href="#wa"/></svg><span><span class="long">Une question ? </span>Écrivez-nous</span></a>
  </div>
 </header>
@@ -357,9 +417,10 @@ header .outline{white-space:nowrap}
 <section class="hero">
  <div class="wrap lead">
   <div>
-   <p class="eyebrow">De A à Z · Tous niveaux</p>
+   <p class="eyebrow">Accompagnement de A à Z</p>
    <h1>Rédaction de votre <em>PFE</em> et de votre <em>rapport de <span>stage<svg aria-hidden="true" viewBox="0 0 150 16" preserveAspectRatio="none"><path d="M4 12Q60 -1 146 8"/></svg></span></em></h1>
-   <p class="intro">Du BTS au doctorat, nous vous accompagnons dans la rédaction, chapitre par chapitre. Pour votre rapport de stage, nous partons de vos missions et des consignes de votre école, du plan à la soutenance.</p>
+   <p class="intro">Du BTS au doctorat, vous rédigez votre travail avec notre soutien. Pour votre rapport de stage, nous partons de vos missions et des consignes de votre école, du plan à la soutenance.</p>
+   <p class="hero-fee"><a href="#tarifs">Rapport de stage <b>120&nbsp;€</b> jusqu’à 30 pages <svg aria-hidden="true"><use href="#arrow"/></svg></a></p>
    <div class="actions"><a href="#projet" class="btn">Demander un devis <svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="#exemples">Voir les exemples et les avis</a></div>
   </div>
   <div class="scene">
@@ -371,6 +432,36 @@ header .outline{white-space:nowrap}
    </button>
    <svg class="swoop" viewBox="0 0 142 96" aria-hidden="true"><path d="M135 7C140 61 79 81 81 46C82 18 137 69 19 78M32 61 14 78l21 12"/></svg>
   </div>
+ </div>
+</section>
+<section id="tarifs" class="wrap" aria-labelledby="fee-title">
+ <p class="eyebrow">Tarifs · Projet complet</p>
+ <h2 id="fee-title">Un prix fixe, en deux fois</h2>
+ <p class="section-intro">Nous vous aidons à construire le plan, à améliorer vos chapitres et à préparer l’oral. Vous restez l’auteur de votre travail.</p>
+ <div class="rates">
+  <article class="rate">
+   <h3>Rapport de stage</h3><small>Jusqu’à 30 pages</small>
+   <strong>120&nbsp;€</strong><p>60&nbsp;€ au début et 60&nbsp;€ à la fin</p>
+   <a href="#projet" class="btn outline" data-offer="stage" aria-label="Choisir le forfait rapport de stage">Choisir ce forfait <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  </article>
+  <article class="rate">
+   <h3>PFE de licence</h3><small>Jusqu’à 160 pages</small>
+   <strong>220&nbsp;€</strong><p>110&nbsp;€ au début et 110&nbsp;€ à la fin</p>
+   <a href="#projet" class="btn outline" data-offer="licence" aria-label="Choisir le forfait pfe de licence">Choisir ce forfait <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  </article>
+  <article class="rate">
+   <h3>Mémoire de master</h3><small>Jusqu’à 230 pages</small>
+   <strong>460&nbsp;€</strong><p>230&nbsp;€ au début et 230&nbsp;€ à la fin</p>
+   <a href="#projet" class="btn outline" data-offer="master" aria-label="Choisir le forfait mémoire de master">Choisir ce forfait <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  </article>
+ </div>
+ <article class="phd">
+  <div><h3>Thèse de doctorat</h3><p>Indiquez votre avancement, le travail restant et votre échéance pour obtenir un devis personnalisé.</p></div>
+  <strong>Sur devis</strong><a href="#projet" class="btn outline" data-offer="these" aria-label="Demander un devis pour une thèse de doctorat">Demander un devis <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+ </article>
+ <div class="terms">
+  <div><b>50&nbsp;% au démarrage, 50&nbsp;% à la fin</b><p>Après acceptation du devis, réglez la première moitié au démarrage et le solde à la remise finale. Virement bancaire ou PayPal pour biens et services, selon les modalités confirmées sur le devis.</p></div>
+  <div><b>Un autre besoin ou plus de pages&nbsp;?</b><p>Pour une étape précise ou un document plus long, demandez un devis personnalisé. Le questionnaire est sans engagement et aucun paiement n’est demandé sur cette page.</p></div>
  </div>
 </section>
 <section id="projet" class="band section" aria-label="Demande d’accompagnement">
@@ -403,12 +494,16 @@ header .outline{white-space:nowrap}
    <div class="foot"><small id="count" aria-live="polite">Sans inscription</small><button type="submit" class="btn">Continuer <svg aria-hidden="true"><use href="#arrow"/></svg></button></div>
   </div>
   <div class="step" data-step="2" hidden>
-   <h2 tabindex="-1">Votre niveau et votre spécialité</h2>
+   <h2 tabindex="-1">Où en êtes-vous dans votre projet&nbsp;?</h2>
    <div class="fields">
     <div><label for="niveau">Votre niveau d’études</label><select id="niveau" aria-describedby="error2" required><option value="">Sélectionnez</option><option>BTS / BUT</option><option>Licence / Bachelor</option><option>Master</option><option>Doctorat</option><option>Autre</option></select></div>
     <div><label for="specialite">Votre spécialité</label><input id="specialite" aria-describedby="error2" maxlength="75" required placeholder="Ex. Sciences de gestion"></div>
+    <div><label for="nature">Type de document</label><select id="nature" aria-describedby="error2"><option value="">À préciser</option><option value="stage" data-limit="30" data-fee="120" data-level="">Rapport de stage</option><option value="licence" data-limit="160" data-fee="220" data-level="Licence / Bachelor">PFE de licence</option><option value="master" data-limit="230" data-fee="460" data-level="Master">Mémoire de master</option><option value="these" data-level="Doctorat">Thèse de doctorat</option><option value="autre">Autre document</option></select></div>
+    <div><label for="volume">Nombre de pages prévu</label><input type="number" inputmode="numeric" min="1" max="9999" step="1" id="volume" placeholder="Si vous le connaissez" aria-describedby="error2"></div>
+    <div class="wide"><label for="avancement">Avancement du projet</label><select id="avancement"><option value="">À préciser</option><option>Je démarre mon projet</option><option>Sujet choisi</option><option>Plan établi</option><option>Collecte ou analyse des données</option><option>Rédaction en cours</option><option>Rédaction terminée, relecture à faire</option><option>Corrections de l’encadrant à traiter</option><option>Préparation de la soutenance</option></select></div>
+    <div class="wide" id="quoteHint" role="status" hidden></div>
     <div class="wide"><label for="date">Votre date de remise</label><input type="date" lang="fr-FR" id="date" aria-describedby="error2" required><label class="check" for="incertaine"><input type="checkbox" id="incertaine"> Pas encore fixée</label></div>
-    <div class="wide"><label for="precision">Une précision <small>(facultatif)</small></label><textarea id="precision" rows="3" maxlength="220" placeholder="Ex. Je prépare un rapport de stage et j’ai déjà un plan."></textarea><p class="note">Évitez les noms et les informations confidentielles.</p></div>
+    <div class="wide"><label for="precision">Une précision <small>(facultatif)</small></label><textarea id="precision" rows="3" maxlength="220" placeholder="Ex. J’ai terminé deux chapitres et je souhaite revoir mon analyse."></textarea><p class="note">Évitez les noms et les informations confidentielles.</p></div>
    </div>
    <div id="error2" class="error" role="alert"></div>
    <div class="foot"><button type="button" class="back" data-go="1">Retour</button><button type="submit" class="btn">Voir le récapitulatif <svg aria-hidden="true"><use href="#arrow"/></svg></button></div>
@@ -499,10 +594,10 @@ header .outline{white-space:nowrap}
  <div>
   <details><summary>Comment se déroule l’accompagnement complet ?</summary><p>Vous nous expliquez votre projet sur WhatsApp. L’équipe de Soutenance Pro fait le point avec vous sur votre plan, votre méthode et vos écrits. Selon vos besoins, le suivi peut aller jusqu’à la préparation des diapositives et de l’oral. Vous restez l’auteur de votre travail.</p></details>
   <details><summary>Quels éléments dois-je fournir ?</summary><p>Commencez par votre niveau, votre spécialité et votre échéance si vous la connaissez. Vous pourrez ensuite partager le guide de votre établissement, un plan ou un extrait de votre travail. Retirez les informations personnelles et confidentielles avant tout partage.</p></details>
-  <details><summary>Comment le devis est-il établi ?</summary><p>Nous regardons ce que vous avez déjà fait et ce qu’il reste à travailler. Vous pouvez demander un suivi complet ou cibler une étape. Nous précisons avec vous les interventions incluses et le tarif avant votre accord. Remplir le questionnaire ne vous engage pas.</p></details>
+  <details><summary>Comment le devis est-il établi ?</summary><p>Les <a href="#tarifs">forfaits fixes</a> couvrent le suivi du projet complet dans la limite des pages indiquées. Pour une thèse, une demande partielle ou un volume supérieur, nous étudions votre avancement et le travail restant. Vous recevez le détail des interventions et le prix avant de vous engager.</p></details>
   <details><summary>Pouvez-vous respecter ma date de remise ?</summary><p>Cela dépend de votre avancement, des consignes et des étapes à prévoir. Communiquez votre échéance pour que nous vous indiquions ce qui est réalisable. Si elle reste à confirmer, sélectionnez « Pas encore fixée ».</p></details>
   <details><summary>Que faire si mon encadrant demande des corrections ?</summary><p>Envoyez ses remarques dans le même fil WhatsApp. Nous repérons avec vous les points à reprendre et vérifions les interventions prévues au devis avant de modifier le programme de suivi.</p></details>
-  <details><summary>Comment se passent le paiement et le suivi ?</summary><p>Avant de vous engager, demandez dans le même échange les moyens de paiement disponibles pour votre situation et les échéances applicables au devis. Aucun paiement ne vous est demandé sur cette page. Après accord, les échanges et le suivi se poursuivent sur WhatsApp.</p></details>
+  <details><summary>Comment se passent le paiement et le suivi ?</summary><p>Vous réglez 50&nbsp;% au début et 50&nbsp;% à la remise finale. Le devis précise les modalités de virement bancaire ou de paiement PayPal pour biens et services. Pour Taptap Send ou Western Union, demandez d’abord si un règlement professionnel est possible pour votre pays et cette prestation. N’utilisez pas de transfert entre particuliers. Le suivi se poursuit sur WhatsApp.</p></details>
  </div>
 </section>
 </main>
@@ -530,6 +625,7 @@ header .outline{white-space:nowrap}
 (()=>{
  const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s));
  const form=$('#demande'),level=$('#niveau'),specialty=$('#specialite'),due=$('#date'),unsure=$('#incertaine'),note=$('#precision');
+ const nature=$('#nature'),volume=$('#volume'),progress=$('#avancement'),hint=$('#quoteHint');
  const manual=$('#manual'), status=$('#copyStatus');
  let step=1, began=false, complete=false, consent=false, message='';
  // No third-party tag on this page. Accept only explicit consent, never queue earlier interactions.
@@ -551,6 +647,35 @@ header .outline{white-space:nowrap}
    requestAnimationFrame(()=>$('.step:not([hidden]) h2').focus({preventScroll:true}));
  }));
  const chosen=()=>all('input[name=besoin]:checked').map(e=>e.value);
+ function priceText(){
+   const item=nature.selectedOptions[0], {limit,fee,level:requiredLevel}=item.dataset;
+   if(nature.value==='these')return 'Sur devis uniquement, selon l’avancement et le travail restant.';
+   if(!nature.value && level.value!=='Doctorat')return '';
+   if(!fee || !chosen().includes('Projet complet'))return 'Sur devis personnalisé.';
+   if(volume.valueAsNumber>Number(limit))return 'Sur devis au-delà de '+limit+' pages.';
+   if(requiredLevel && level.value && requiredLevel!==level.value)return 'Sur devis selon le niveau et le document.';
+   return fee+' € jusqu’à '+limit+' pages · '+fee/2+' € au démarrage et '+fee/2+' € à la remise finale.';
+ }
+ function showPrice(){
+   const price=priceText();
+   hint.hidden=!price;hint.textContent=price;
+ }
+ all('[data-offer]').forEach(link=>link.addEventListener('click',e=>{
+   if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+   e.preventDefault();
+   const option=link.dataset.offer;
+   const previous=nature.selectedOptions[0].dataset.level;
+   if(nature.value && nature.value!==option){volume.value='';progress.value=''}
+   nature.value=option;
+   const preset=nature.selectedOptions[0].dataset.level;
+   if(preset)level.value=preset;else if(previous===level.value)level.value='';
+   if(option!=='these'){
+     const full=$('input[name=besoin]');
+     all('[name=besoin]').forEach(box=>box.checked=box===full);
+     full.dispatchEvent(new Event('change',{bubbles:true}));
+   }
+   switchStep(option==='these'?1:2);
+ }));
  function today(){
   const parts=new Intl.DateTimeFormat('fr-FR',{year:'numeric',month:'2-digit',day:'2-digit',timeZone:'Europe/Paris'}).formatToParts(new Date());
   const date=Object.fromEntries(parts.map(p=>[p.type,p.value]));
@@ -559,6 +684,7 @@ header .outline{white-space:nowrap}
  due.min=today();
  function switchStep(n,field){
    step=n;
+   if(n===2)showPrice();
    all('.step').forEach(item=>item.hidden=Number(item.dataset.step)!==n);
    $('#stepLabel').textContent='Étape '+n+' sur 3';
    all('.track i').forEach((el,i)=>el.classList.toggle('done',i<n));
@@ -578,6 +704,7 @@ header .outline{white-space:nowrap}
  });
  unsure.onchange=()=>{due.disabled=unsure.checked;due.required=!unsure.checked;due.removeAttribute('aria-invalid')};
  form.addEventListener('input',e=>{
+   if(step===2)showPrice();
    e.target.removeAttribute('aria-invalid');$('#error2').textContent='';
  });
  function warn(field,msg){
@@ -587,6 +714,10 @@ header .outline{white-space:nowrap}
  function recap(){
    const date=unsure.checked?'Pas encore fixée':new Intl.DateTimeFormat('fr-FR',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(due.value+'T00:00:00Z'));
    const data=[['Besoin',chosen().join(', '),1],['Niveau',level.value,2,level],['Spécialité',specialty.value.trim(),2,specialty],['Date de remise',date,2,unsure.checked?unsure:due]];
+   if(nature.value)data.push(['Document',nature.selectedOptions[0].textContent,2,nature]);
+   if(volume.value)data.push(['Volume prévu',volume.value+(volume.valueAsNumber===1?' page':' pages'),2,volume]);
+   if(progress.value)data.push(['Avancement',progress.value,2,progress]);
+   if(priceText())data.push(['Tarif',priceText(),2,nature]);
    if(note.value.trim())data.push(['Précision',note.value.trim(),2,note]);
    const dl=$('#resume');dl.replaceChildren();
    for(const [label,value,n,field] of data){
@@ -605,6 +736,7 @@ header .outline{white-space:nowrap}
    }else if(step===2){
      if(!level.value)return warn(level,'Sélectionnez votre niveau d’études.');
      if(!specialty.value.trim())return warn(specialty,'Indiquez votre spécialité.');
+     if(!volume.validity.valid)return warn(volume,'Indiquez un nombre entier de pages entre 1 et 9 999 ou laissez ce champ vide.');
      due.min=today();
      if(!unsure.checked){
        if(!due.value||due.validity.badInput)return warn(due,'Indiquez une date de remise valide ou cochez « Pas encore fixée ».');
