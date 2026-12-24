@@ -39,6 +39,8 @@ const campaignHtml = await readFile('public/accompagnement/index.html', 'utf8');
 // Keep the supplied source unchanged; adapt only asset URLs for the clean route.
 await writeFile('dist/accompagnement.html', campaignHtml.replaceAll('assets/', '/accompagnement/assets/'));
 await cp('public/accompagnement/assets', 'dist/accompagnement/assets', { recursive: true });
+// Programme PFE 2027: standalone campaign route; keep the main SaaS untouched.
+await copyFile('public/formation-pfe/index.html', 'dist/formation-pfe.html');
 await buildCampaignMedia();
 await checkCampaignAssets(campaignHtml);
 // French intake shares the existing media library. It has no application or billing code.
