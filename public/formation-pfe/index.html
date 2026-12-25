@@ -163,6 +163,18 @@ section.standard{padding:80px 0}.section-heading{margin-bottom:35px;max-width:68
  .form-card .btn .wa-mark{flex-shrink:0}
 }
 
+
+/* Meta Pixel is loaded only after opt-in consent. */
+[hidden]{display:none!important}
+.pixel-consent{position:fixed;z-index:45;bottom:18px;left:18px;width:min(420px,calc(100% - 36px));background:#fff;border:1px solid #cbdcd1;box-shadow:0 12px 44px rgba(6,36,22,.17);border-radius:13px;padding:16px 17px;font-size:13px;line-height:1.5}
+.pixel-consent strong{display:block;color:#133b30;font:800 14px/1.3 Manrope,sans-serif;margin-bottom:5px}
+.pixel-consent p{margin:0 0 12px;color:#53695e;font-size:12px}
+.pixel-consent a{text-decoration:underline;color:#1b5843}
+.pixel-consent-actions{display:flex;gap:8px;align-items:center}
+.pixel-consent-actions button{min-height:39px;flex:1;border:1px solid #cad9cc;border-radius:8px;background:#fff;font-size:12px;font-weight:700;color:#254335}
+.pixel-consent-actions .pixel-accept{border-color:#133b30;background:#133b30;color:#fff}
+@media(max-width:560px){.pixel-consent{bottom:75px;left:12px;width:calc(100% - 24px);padding:13px 14px}.pixel-consent p{font-size:11px}}
+
 </style>
 </head><body>
 <header><div class="container nav">
@@ -246,15 +258,83 @@ section.standard{padding:80px 0}.section-heading{margin-bottom:35px;max-width:68
 <button class="btn wa-submit" type="submit"><span class="wa-mark" aria-hidden="true"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span><span>Continuer sur WhatsApp</span></button><p class="after">Aucun paiement à cette étape · Vous confirmez directement avec notre équipe.</p>
 </form></div></div></section>
 </main>
-<footer class="footer"><div class="container foot"><span>© Soutenance Pro Academy · Encadrement méthodologique, pas rédaction à la place de l'étudiant.</span><span><a href="/">Accueil</a> · <a href="/confidentialite">Confidentialité</a> · <a href="https://www.instagram.com/soutenancepro.academy/" target="_blank" rel="noopener noreferrer">Instagram</a></span></div></footer>
+<footer class="footer"><div class="container foot"><span>© Soutenance Pro Academy · Encadrement méthodologique, pas rédaction à la place de l'étudiant.</span><span><a href="/">Accueil</a> · <a href="/confidentialite">Confidentialité</a> · <a id="pixel-settings" href="#gestion-publicite">Préférences publicitaires</a> · <a href="https://www.instagram.com/soutenancepro.academy/" target="_blank" rel="noopener noreferrer">Instagram</a></span></div></footer>
 <div class="mobile-cta"><a class="btn" href="#inscription"><span class="wa-mark" aria-hidden="true"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span><span>Je m’inscris · dès 499 DH</span></a></div>
+<aside id="pixel-consent" class="pixel-consent" aria-labelledby="pixel-consent-title" hidden>
+<strong id="pixel-consent-title">Mesure publicitaire</strong>
+<p>Avec votre accord, Meta Pixel mesure les visites et demandes d’inscription pour proposer des publicités adaptées. Aucun nom, téléphone ni spécialité n’est transmis avec l’événement. <a href="/confidentialite">En savoir plus</a>.</p>
+<div class="pixel-consent-actions"><button type="button" id="pixel-reject">Refuser</button><button type="button" class="pixel-accept" id="pixel-accept">Accepter</button></div>
+</aside>
 <script>
+// Pixel spécifique à Soutenance Pro Academy. Aucun identifiant personnel n'est transmis.
+const ACADEMY_PIXEL_ID = '1857493062140245';
+const PIXEL_CONSENT_KEY = 'sp_academy_meta_consent_v1';
+const consentPanel = document.getElementById('pixel-consent');
+let metaAllowed = false;
+let metaInitialized = false;
+let leadTrackedThisPage = false;
+function readPixelChoice(){
+  try{return localStorage.getItem(PIXEL_CONSENT_KEY)}catch{return null}
+}
+function storePixelChoice(value){
+  try{localStorage.setItem(PIXEL_CONSENT_KEY,value)}catch{}
+}
+function startAcademyPixel(){
+  if (!metaInitialized) {
+    // Same asynchronous Meta Pixel bootstrap supplied for this dataset.
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;
+    n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init',ACADEMY_PIXEL_ID);
+    metaInitialized = true;
+  } else if (typeof fbq === 'function') {
+    fbq('consent','grant');
+  }
+  metaAllowed = true;
+  if (typeof fbq === 'function') fbq('track','PageView');
+}
+function updatePixelChoice(value){
+  const wasAllowed=metaAllowed;
+  storePixelChoice(value);
+  if(value==='accepted') {
+    if(!wasAllowed)startAcademyPixel();
+  } else {
+    metaAllowed=false;
+    if(metaInitialized && typeof fbq==='function')fbq('consent','revoke');
+  }
+  consentPanel.hidden=true;
+}
+document.getElementById('pixel-accept').addEventListener('click',()=>updatePixelChoice('accepted'));
+document.getElementById('pixel-reject').addEventListener('click',()=>updatePixelChoice('rejected'));
+document.getElementById('pixel-settings').addEventListener('click',event=>{
+  event.preventDefault();
+  consentPanel.hidden=false;
+  document.getElementById('pixel-accept').focus();
+});
+const existingPixelChoice=readPixelChoice();
+if(existingPixelChoice==='accepted')startAcademyPixel();
+else if(existingPixelChoice!=='rejected')consentPanel.hidden=false;
+
 document.getElementById('leadform').addEventListener('submit',function(e){
 e.preventDefault();
 if(!this.reportValidity())return;
 const data=new FormData(this);
 const niveau=data.get('niveau'),tarif=niveau==='Licence'?'499':'599';
 const text=['Bonjour Soutenance Pro Academy,','Je souhaite confirmer mon inscription au programme Encadrement PFE 2026–2027.','','Nom : '+data.get('nom'),'Niveau : '+niveau,'Spécialité : '+data.get('specialite'),'Ville : '+(data.get('ville')||'Non précisée'),'WhatsApp : '+data.get('telephone'),'Tarif : '+tarif+' DH (paiement unique).','','Merci de m’indiquer les prochaines étapes.'].join('\n');
-window.location.assign('https://wa.me/212680241471?text='+encodeURIComponent(text));
+const whatsappUrl='https://wa.me/212680241471?text='+encodeURIComponent(text);
+// Meta receives only the standard Lead event, never the form data.
+// The event means valid form submission + WhatsApp redirect initiated.
+if(metaAllowed && !leadTrackedThisPage && typeof fbq==='function') {
+  leadTrackedThisPage=true;
+  fbq('track','Lead');
+  // Allow the pixel request to leave the browser before navigation.
+  setTimeout(()=>window.location.assign(whatsappUrl),450);
+} else {
+  window.location.assign(whatsappUrl);
+}
 });
 </script></body></html>
