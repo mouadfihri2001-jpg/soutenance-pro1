@@ -248,7 +248,7 @@ section.standard{padding:80px 0}.section-heading{margin-bottom:35px;max-width:68
 <div class="r-prices"><div><span>Licence</span><strong>499 DH</strong></div><div><span>Master</span><strong>599 DH</strong></div></div>
 </div>
 <div class="form-card"><h3>Je réserve mon accompagnement</h3><p class="desc">Remplissez ce formulaire. La confirmation se fait manuellement sur WhatsApp.</p>
-<form id="leadform" action="https://wa.me/212680241471">
+<form id="leadform" action="https://wa.me/212708186441">
 <div class="choice"><label><input type="radio" name="niveau" value="Licence" checked> Licence · 499 DH</label><label><input type="radio" name="niveau" value="Master"> Master · 599 DH</label></div>
 <div class="field"><label for="nom">Nom complet</label><input id="nom" name="nom" required autocomplete="name" placeholder="Votre nom complet" maxlength="80"></div>
 <div class="field"><label for="specialite">Filière / Spécialité</label><input id="specialite" name="specialite" required placeholder="Ex. Gestion, droit, sciences infirmières" maxlength="100"></div>
@@ -325,7 +325,7 @@ if(!this.reportValidity())return;
 const data=new FormData(this);
 const niveau=data.get('niveau'),tarif=niveau==='Licence'?'499':'599';
 const text=['Bonjour Soutenance Pro Academy,','Je souhaite confirmer mon inscription au programme Encadrement PFE 2026–2027.','','Nom : '+data.get('nom'),'Niveau : '+niveau,'Spécialité : '+data.get('specialite'),'Ville : '+(data.get('ville')||'Non précisée'),'WhatsApp : '+data.get('telephone'),'Tarif : '+tarif+' DH (paiement unique).','','Merci de m’indiquer les prochaines étapes.'].join('\n');
-const whatsappUrl='https://wa.me/212680241471?text='+encodeURIComponent(text);
+const whatsappUrl='https://wa.me/212708186441?text='+encodeURIComponent(text);
 // Meta receives only the standard Lead event, never the form data.
 // The event means valid form submission + WhatsApp redirect initiated.
 if(metaAllowed && !leadTrackedThisPage && typeof fbq==='function') {
