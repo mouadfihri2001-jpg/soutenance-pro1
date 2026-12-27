@@ -32,7 +32,7 @@ Un tableau indique 24 réponses positives sur 30 réponses disponibles, alors qu
 Conserve les commandes exécutées et la version du logiciel. Distingue les résultats calculés des commentaires proposés par un assistant. Ne présente aucun test comme exécuté sans sortie réelle. Dans le mémoire, explique les choix de nettoyage, les observations exclues et les limites qui influencent l’interprétation.`,'medical'],
 ['corpus-recherche','Constituer un corpus de recherche cohérent','Documente les critères de sélection pour des textes, images, archives ou publications.','Méthodologie',
 `## Définir l’unité étudiée
-Précise ce qui entre dans ton corpus : un article, une édition, un entretien, une image ou une séquence. Fixe un périmètre temporel et linguistique adapté à la question. Des documents accessibles ne constituent pas automatiquement un ensemble pertinent. Explique aussi les cas exclus.
+Précise ce qui entre dans ton corpus : un article, une édition, un entretien, une image ou une séquence. Fixe un périmètre temporel et linguistique adapté à la question. Des documents accessibles ne constituent pas automatiquement un ensemble pertinent. Explique aussi les cas exclus. Pour un corpus littéraire, consulte les [références en littérature](/bibliotheque/discipline/litterature) et note l’édition retenue pour chaque œuvre.
 
 ## Construire un registre
 Pour chaque élément, garde un identifiant, le titre, l’auteur ou l’organisme, la date, la provenance et les conditions d’accès. Ajoute le motif de sélection. Si le document évolue en ligne, note la version ou la date de consultation. Sépare les métadonnées du matériau analysé pour pouvoir corriger une notice sans perdre tes annotations.
@@ -59,6 +59,8 @@ Garde les données brutes dans un emplacement distinct des données nettoyées e
 | Nettoyage | Règles, exclusions et journal des changements |
 | Analyse | Commandes, paramètres et environnement |
 | Présentation | Tableau final et lien vers sa sortie d’origine |
+
+Pour t’exercer, choisis une étude expérimentale dans la [bibliothèque en sciences de l’ingénieur](/bibliotheque/discipline/ingenierie). Relève les conditions de mesure qu’il te faudrait connaître pour répéter l’essai.
 
 ## Tester une reprise
 Copie le projet dans un dossier de vérification et suis uniquement les instructions que tu as écrites. Note les actions qui reposent encore sur ta mémoire. Une seconde personne autorisée peut effectuer la même lecture du protocole. L’objectif est de rendre les opérations explicites, pas de rendre publiques des données qui doivent rester protégées.
@@ -159,7 +161,7 @@ Reformule brièvement la question si elle est ambiguë. Donne une réponse direc
 Dis ce que ton travail permet d’affirmer et ce qui demanderait une vérification supplémentaire. Tu peux proposer comment chercher la réponse sans inventer un chiffre ni attribuer une conclusion à une source mal connue. Reconnaître une limite précise peut rendre l’échange plus utile.
 
 ## Répéter un échange, pas un monologue
-Demande à une personne de formuler des objections et de te couper lorsque la réponse devient trop longue. Garde une fiche des points à clarifier dans le support. Les questions proposées par un outil d’entraînement sont des pistes ; personne ne connaît à l’avance l’ensemble des questions de ton jury.`,'medical'],
+Demande à une personne de formuler des objections et de te couper lorsque la réponse devient trop longue. Garde une fiche des points à clarifier dans le support. Les questions proposées par [l’outil d’entraînement à la soutenance](/services/soutenance) sont des pistes ; personne ne connaît à l’avance l’ensemble des questions de ton jury.`,'medical'],
 ['resume-scientifique','Rédiger un résumé scientifique précis','Résume la question, la méthode et les résultats réellement présents dans le document.','Rédaction',
 `## Vérifier le format demandé
 Le résumé peut être structuré par rubriques ou rédigé en un paragraphe. Consulte les consignes de longueur, de langue et de mots-clés avant de commencer. Il doit pouvoir être compris séparément du mémoire, mais rester fidèle à son contenu. Évite les références à des tableaux que le lecteur n’a pas devant lui.
