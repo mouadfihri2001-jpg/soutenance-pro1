@@ -68,6 +68,15 @@ test('preview builds stay out of search; production exposes the library and all 
   const locations = [...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(x=>x[1]);
   assert.deepEqual(locations,indexable.map(path=>'https://soutenancepro.com'+path));
   assert.match(read('robots.txt'), /Sitemap: https:\/\/soutenancepro\.com\/sitemap.xml/);
+  const campaigns = ['/accompagnement', '/fr/accompagnement', '/formation-pfe'];
+  for (const path of campaigns) {
+    assert.equal(locations.filter(url=>url==='https://soutenancepro.com'+path).length,1,'campaign in sitemap: '+path);
+    const landing = readFileSync(file(path),'utf8');
+    assert.equal((landing.match(/<link rel="canonical"/g) || []).length,1,path);
+    assert.equal((landing.match(/<meta name="robots"/g) || []).length,1,path);
+  }
+  assert.match(read('services.html'), /href="\/fr\/accompagnement"/);
+  assert.match(read('services.html'), /href="\/formation-pfe"/);
   const titles = new Set();
   for(const path of expected) {
     const html=readFileSync(file(path),'utf8');
@@ -83,7 +92,7 @@ test('preview builds stay out of search; production exposes the library and all 
     for(const [,href] of html.matchAll(/\bhref="([^"]+)"/g)) {
       const url=new URL(href,'https://soutenancepro.com'+path);
       if(url.origin!=='https://soutenancepro.com')continue;
-      if(url.pathname.startsWith('/assets/')) { assert.ok(existsSync(root+'dist'+url.pathname),href);continue; }
+      if(['/assets/', '/accompagnement/assets/', '/fr/media/'].some(prefix=>url.pathname.startsWith(prefix))) { assert.ok(existsSync(root+'dist'+url.pathname),href);continue; }
       if(url.pathname.startsWith('/modeles/')) { assert.ok(templates.includes(url.pathname),href);assert.ok(existsSync(root+'dist'+url.pathname),href);continue; }
       if(url.pathname.startsWith('/references/')){assert.ok(existsSync(root+'dist'+url.pathname),href);continue;}
       assert.ok(expected.includes(url.pathname),'public link: '+href+' from '+path);

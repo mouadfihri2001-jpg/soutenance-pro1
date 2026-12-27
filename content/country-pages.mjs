@@ -50,6 +50,8 @@ Dans ta [fiche de lecture](/guides/fiche-lecture), sépare la citation exacte, t
 ## Termine ta séance avec une décision exploitable
 
 Classe chaque document : à lire, retenu pour un argument précis, conservé comme contexte ou écarté avec une raison. Ne transforme pas le nombre de téléchargements en objectif. Une séance réussie peut aboutir à une question mieux délimitée et à trois lectures justifiées. La [méthode de revue de littérature](/guides/revue-litterature) t’aide ensuite à comparer les contributions plutôt qu’à les résumer successivement. Reviens à la [bibliothèque Soutenance Pro](/bibliotheque) pour conserver tes notes et poursuivre ce travail.
+
+Tu veux un retour sur ton plan ou ton rapport de stage ? Consulte les modalités de [l’accompagnement en France](/fr/accompagnement).
 `
   },
   {
@@ -104,6 +106,8 @@ Pour un travail en ISPITS ou en médecine, utilise les parcours [PFE ISPITS](/pf
 ## Prépare une réunion utile avec ton encadrant
 
 Apporte une page contenant ta question, le terrain accessible, les premières sources lues et trois décisions à prendre. Pour chaque difficulté, propose une option réaliste : réduire la période, préciser le public ou modifier le type de matériau. Le [guide du PFE](/pfe) t’aide à transformer ces décisions en livrables. Continue dans la [bibliothèque](/bibliotheque) avec une fiche par lecture ; l’objectif est un raisonnement que tu peux expliquer, pas une accumulation de documents.
+
+Si tu prépares un PFE en licence ou en master, retrouve les séances et les modalités du [programme d’encadrement au Maroc](/formation-pfe).
 `
   },
   {

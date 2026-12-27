@@ -4,7 +4,7 @@ import { checkCampaignAssets } from './check-campaign-assets.mjs';
 import { mkdir, copyFile, cp, rm, readFile, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import { pages } from '../content/catalog.mjs';
-import { metadata, renderPage, renderGuides, renderNotFound, publicPaths, escapeHtml } from './seo.mjs';
+import { campaignPages, indexingMetadata, metadata, renderPage, renderGuides, renderNotFound, publicPaths, escapeHtml } from './seo.mjs';
 import { renderLibrary, renderEditorialMethod, renderInstitutions } from './library.mjs';
 import { buildTemplates } from './templates.mjs';
 import { documents } from '../content/documents.mjs';
@@ -31,21 +31,23 @@ const title=html.match(/<title>([^<]+)<\/title>/)?.[1];
 const description=html.match(/<meta name="description" content="([^"]+)"/)?.[1];
 if (!title || !description) throw new Error('The public homepage must define its title and description.');
 const seo=metadata({...context,title,description})+advertisingVerification(advertising);
-if (!html.includes('<!-- SEO_DEPLOYMENT_META -->')) throw new Error('SEO metadata insertion point is missing.');
+const seoMarker = '<!-- SEO_DEPLOYMENT_META -->';
+if (!html.includes(seoMarker)) throw new Error('SEO metadata insertion point is missing.');
 await rm('dist', { recursive: true, force: true });
 await mkdir('dist/assets', { recursive: true });
-// Standalone campaign page; keep its media separate from the main application.
-const campaignHtml = await readFile('public/accompagnement/index.html', 'utf8');
-// Keep the supplied source unchanged; adapt only asset URLs for the clean route.
-await writeFile('dist/accompagnement.html', campaignHtml.replaceAll('assets/', '/accompagnement/assets/'));
 await cp('public/accompagnement/assets', 'dist/accompagnement/assets', { recursive: true });
-// Programme PFE 2027: standalone campaign route; keep the main SaaS untouched.
-await copyFile('public/formation-pfe/index.html', 'dist/formation-pfe.html');
 await buildCampaignMedia();
-await checkCampaignAssets(campaignHtml);
-// French intake shares the existing media library. It has no application or billing code.
 await cp('public/fr', 'dist/fr', { recursive: true });
-await writeFile('dist/index.html', html.replace('<!-- SEO_DEPLOYMENT_META -->',seo).replace('<!-- HOME_DISCOVERY -->',renderHomeDiscovery()).replace('<!-- PRODUCT_DEMO -->',renderProductDemo()).replace('<!-- START_HUB -->',renderStartHub()));
+for (const { path, source } of campaignPages) {
+  let template = await readFile(source, 'utf8');
+  if (path === '/accompagnement') {
+    await checkCampaignAssets(template);
+    template = template.replaceAll('assets/', '/accompagnement/assets/');
+  }
+  if (!template.includes(seoMarker)) throw new Error(`Missing SEO metadata insertion point in ${source}`);
+  await page(path, template.replace(seoMarker, indexingMetadata(site.origin + path, production)));
+}
+await writeFile('dist/index.html', html.replace(seoMarker,seo).replace('<!-- HOME_DISCOVERY -->',renderHomeDiscovery()).replace('<!-- PRODUCT_DEMO -->',renderProductDemo()).replace('<!-- START_HUB -->',renderStartHub()));
 for(const page of pages){const file=`dist/${page.slug}.html`;await mkdir(dirname(file),{recursive:true});await writeFile(file,renderPage(page,context));}
 await writeFile('dist/guides.html',renderGuides(context));
 await writeFile('dist/bibliotheque.html',renderLibrary(context));

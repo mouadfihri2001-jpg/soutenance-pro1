@@ -8,16 +8,25 @@ const json = value => JSON.stringify(value).replace(/</g, '\\u003c');
 const brand = 'Soutenance Pro';
 const logo = '<img class="brand-logo" src="/assets/brand-logo.jpg" width="76" height="76" alt=""><span>Soutenance <strong>Pro</strong></span>';
 const signup = intent => ['ispits','medecine'].includes(intent) ? `/?parcours=${intent}#inscription` : '/#inscription';
-export const publicPaths = ['/', '/guides', '/bibliotheque', '/methode-editoriale', '/confidentialite', '/etablissements', ...pages.map(p => '/' + p.slug)];
+export const campaignPages = [
+  { path: '/accompagnement', source: 'public/accompagnement/index.html' },
+  { path: '/fr/accompagnement', source: 'public/fr/accompagnement.html' },
+  { path: '/formation-pfe', source: 'public/formation-pfe/index.html' }
+];
+export const publicPaths = ['/', '/guides', '/bibliotheque', '/methode-editoriale', '/confidentialite', '/etablissements', ...pages.map(p => '/' + p.slug), ...campaignPages.map(p => p.path)];
+
+export function indexingMetadata(url, production) {
+  return `<meta name="robots" content="${production ? 'index,follow' : 'noindex,follow'}">
+<link rel="canonical" href="${escapeHtml(url)}">
+<meta property="og:url" content="${escapeHtml(url)}">`;
+}
 
 export function metadata({ origin, production, path = '/', title, description, article = false, breadcrumbs = [], updatedAt, collection }) {
   const url = origin + path;
   const graph = [{ '@type': path === '/' ? 'WebSite' : collection ? 'CollectionPage' : article ? 'Article' : 'WebPage', '@id': url + '#page', url, name: title, ...(article ? {headline:title} : {}), description, inLanguage:'fr', ...(updatedAt ? {dateModified:updatedAt} : {}), ...(article ? {author:{'@type':'Organization',name:brand,url:origin+'/methode-editoriale'} } : {}) }];
   if (collection) graph.push({'@type':'ItemList',itemListElement:collection.map((item,i)=>({'@type':'ListItem',position:i+1,name:item.name,url:origin+item.path}))});
   if (breadcrumbs.length) graph.push({ '@type':'BreadcrumbList', itemListElement:breadcrumbs.map((b,i)=>({'@type':'ListItem',position:i+1,name:b.name,item:origin+b.path})) });
-  return `<meta name="robots" content="${production ? 'index,follow' : 'noindex,follow'}">
-<link rel="canonical" href="${escapeHtml(url)}">
-<meta property="og:url" content="${escapeHtml(url)}">
+  return `${indexingMetadata(url, production)}
 <meta property="og:image" content="${escapeHtml(origin)}/assets/share.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Soutenance Pro — Ton PFE, une méthode claire">
