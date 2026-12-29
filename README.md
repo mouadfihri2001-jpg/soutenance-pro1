@@ -59,30 +59,16 @@ Avant de promouvoir cette version : vérifier l'inscription directe, la connexio
 
 Un parcours provisoire par lien d’accès a été ajouté à la demande du propriétaire : il accorde 30 jours d’Essentiel ou Signature sans vérifier un paiement. Les jetons sont privés et bornés, avec une seule activation par compte et campagne. Ce parcours ne renouvelle pas les abonnements ; voir [temporary-access-links.md](docs/temporary-access-links.md).
 
-Les tarifs affichés sont Découverte à 0 €, Essentiel à 19 €/mois et Signature à 29 €/mois. Signature est mise en avant avec le badge **Recommandé** ; aucune popularité client non mesurée n’est revendiquée. Les appels à l’action payants de l’accueil et de `/tarifs` ouvrent `/?offre=offre#inscription` ou `/?offre=max#inscription` pour associer l’offre choisie à un compte authentifié.
+Découverte reste gratuite, avec un projet et trois générations par mois. L’accueil, les tarifs et l’espace client mènent à la page de choix puis au règlement hébergé par Whop. Les liens publics sont dans `src/offers.js`.
 
-Dans l’espace client, `GET /api/billing` indique si le paiement automatique est disponible. Lorsqu’il renvoie `ready: true`, le serveur crée une session Stripe Checkout pour le compte connecté et le prix mensuel autorisé. Après le paiement, le retour dans l’espace client déclenche une vérification côté serveur ; le webhook signé assure aussi le rapprochement si le client ferme la page Stripe. Seule une facture et son paiement vérifiés peuvent attribuer la formule et sa période payée. Un simple retour depuis Stripe ou un email ne débloque jamais de générations.
-
-| Offre | Projets | Générations | Période du quota |
+| Offre | Projets | Générations | Règlement |
 | --- | ---: | ---: | --- |
-| Découverte (`free`) | 1 | 3 | Mois calendaire UTC |
-| Essentiel (`offre`) | 5 | 60 | Période de la facture Stripe payée |
-| Signature (`max`) | 20 | 150 | Période de la facture Stripe payée |
+| Essentiel (`/checkout?offre=offre`) | 5 | 60 | 19 € tous les 30 jours |
+| Signature (`/checkout?offre=max`) | 20 | 150 | 29 € tous les 30 jours |
 
-Maximum trois réservations de génération par utilisateur et par minute. Les quotas payants du parcours automatique suivent la période de facturation vérifiée, et non le premier jour du mois. Les accès manuels historiques sans début de période enregistré conservent leur compteur par mois calendaire UTC. Les limites sont des réglages de départ à ajuster après mesure des coûts réels ; garder les tarifs affichés et les fonctions SQL synchronisés.
+Le paramètre `retour=whop` affiche les consignes d’activation sans déclencher d’écriture. Avant d’attribuer ou de prolonger les droits, vérifier le paiement reçu dans la boutique Soutenance Pro Academy, l’offre, l’identité du titulaire, la période couverte et l’absence d’activation antérieure du même reçu. Utiliser la procédure administrative existante pour chaque période réglée. Ne jamais demander de données de carte. Les renouvellements, annulations et remboursements Whop ne sont pas synchronisés automatiquement. Le portail et le traitement des retours Stripe restent en place pour les anciens contrats.
 
-`GET /api/usage` expose uniquement le quota du compte connecté et sa date de remise à zéro. Les générations réservées ou terminées de la période sont comptées ; les tentatives marquées en échec ne le sont pas. À la limite, l’interface bloque les nouvelles générations et présente les offres. Lire, modifier et exporter les documents existants reste possible. Le serveur contrôle toujours le quota, y compris si l’interface affiche un ancien compteur.
-
-Le propriétaire a confirmé le 12 septembre 2026 les liens Live et leur association aux offres :
-
-| Offre | Lien Stripe fourni |
-| --- | --- |
-| Essentiel · 19 €/mois | https://buy.stripe.com/4gM00k6ssetLeGr4TzbII0d |
-| Signature · 29 €/mois | https://buy.stripe.com/aFa9AU9EE3P741NbhXbII0c |
-
-Si le paiement automatique n’est pas configuré, l’espace client conserve ces destinations exactes comme solution de paiement externe, avec activation manuelle après vérification par l’administrateur. Le client peut transmettre l’email de son compte via WhatsApp ; cet email ne constitue pas une preuve de paiement. Les achats réalisés directement avec ces liens ne sont pas rattachés automatiquement au nouveau parcours Checkout authentifié.
-
-Le compte Stripe Live auquel appartiennent ces liens n’est pas connecté à cette session. L’automatisation est préparée dans le code, mais elle n’est pas activée à distance et aucun paiement réel n’a été testé. Appliquer les réglages et la migration décrits dans [docs/billing-setup.md](docs/billing-setup.md), puis vérifier le parcours complet avant d’annoncer l’activation automatique aux clients. Cette documentation ne constate pas un déploiement Production.
+Le serveur impose les quotas et la limite de trois réservations par minute. Les accès manuels sans début de période enregistré suivent le mois civil UTC. `GET /api/usage` indique le quota du compte et sa date de remise à zéro. Lire, modifier et exporter les documents existants reste possible au plafond.
 
 ### Protection de la consommation IA
 
@@ -134,11 +120,11 @@ Le texte et les liens existent dans le HTML initial, sans inscription. La biblio
 
 Chaque page possède un titre, une description, une URL canonique, des balises de partage et des données structurées adaptées (`WebSite`, `WebPage`, `Article`, `CollectionPage`, `ItemList`, `BreadcrumbList`). Les dates de modification ne sont ajoutées que lorsqu’elles sont déclarées sur la ressource. Le sitemap contient uniquement les 17 URL HTML publiques, jamais les projets étudiants, les comptes ou les filtres.
 
-Seul un build avec `VERCEL_ENV=production` autorise l’indexation. Les previews et builds locaux ont une balise `noindex,follow` et un sitemap vide. Leur `robots.txt` permet la lecture de cette balise ; `noindex` ne remplace pas le contrôle d’accès. Les routes `/api/` envoient aussi `X-Robots-Tag: noindex`.
+Seul un build avec `VERCEL_ENV=production` autorise l’indexation. Les previews et builds locaux ont une balise `noindex,follow` et un sitemap vide. Leur `robots.txt` permet la lecture de cette balise ; `noindex` ne remplace pas le contrôle d’accès. Les fiches de lecture et le catalogue paginé disposent de leurs propres URL canoniques. Le paiement reste hors du sitemap avec une directive `noindex`. Les routes `/api/` envoient aussi `X-Robots-Tag: noindex`.
 
 `SITE_URL` est facultatif et vaut par défaut `https://soutenancepro.com`. Si une ancienne valeur existe dans Vercel, la remplacer par cette origine HTTPS dans l'environnement Production avant de redéployer. La même origine est utilisée pour canonical, Open Graph, `WebSite` et sitemap. Vérifier le domaine dans Google Search Console et soumettre `/sitemap.xml` après publication en production. Ces changements sont préparés dans la branche de travail ; aucune soumission à Google ni modification DNS n’a été effectuée. Le référencement demande aussi du contenu utile et ne garantit aucun classement.
 
-Les tests construisent réellement les versions Preview et Production et contrôlent l'indexabilité, les 17 URLs du sitemap, les liens internes et leurs ancres, les titres distincts, les données structurées et les ressources de partage. Les builds de test utilisent des clés factices non fonctionnelles ; ils vérifient aussi le refus d'une Production incomplète et l'absence de fuite de clé privée. Ils ne remplacent pas la vérification des réponses HTTP sur Vercel. Pour publier, déclencher un **nouveau build Production** : promouvoir tel quel un artefact Preview conserverait ses balises `noindex`.
+Les tests construisent réellement les versions Preview et Production et contrôlent l'indexabilité, les URL publiques du sitemap, les liens internes et leurs ancres, les titres distincts, les données structurées et les ressources de partage. Les builds de test utilisent des clés factices non fonctionnelles ; ils vérifient aussi le refus d'une Production incomplète et l'absence de fuite de clé privée. Ils ne remplacent pas la vérification des réponses HTTP sur Vercel. Pour publier, déclencher un **nouveau build Production** : promouvoir tel quel un artefact Preview conserverait ses balises `noindex`.
 
 Le [plan de lancement SEO](docs/seo-launch.md) précise les intentions de recherche, les limites des mesures disponibles et le suivi du premier mois. Il n'annonce ni volume de recherches inventé ni garantie de première position.
 

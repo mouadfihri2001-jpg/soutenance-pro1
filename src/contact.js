@@ -1,4 +1,4 @@
-export const INSTAGRAM_URL = 'https://www.instagram.com/soutenancepro.co/';
+export const INSTAGRAM_URL = 'https://www.instagram.com/soutenancepro.academy/';
 export const WHATSAPP_URL = 'https://wa.me/212680241471';
 export const CONTACT_EMAIL = 'contact@soutenancepro.com';
 export const CONTACT_EMAIL_URL = 'mailto:' + CONTACT_EMAIL;
@@ -22,11 +22,13 @@ body.sp-open .sp-contact-floating{z-index:2100}
 body.sp-open .sp-contact-floating .sp-contact-instagram{display:none}
 body.sp-open #workspace{padding-bottom:calc(80px + var(--sp-contact-clearance,0px) + env(safe-area-inset-bottom))}
 @media(max-width:550px){.sp-contact-floating{right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom),var(--sp-contact-clearance,0px))}.sp-contact-floating a{padding:11px 13px;font-size:13px}.sp-contact-floating .sp-contact-instagram span{display:none}.sp-contact-floating .sp-contact-instagram{width:48px;padding:11px}}
+.sp-contact-floating[data-obscures-action]{display:none}
+body:has(.plans-grid) .sp-contact-floating:not([data-positioned]){display:none}
 @media print{.sp-contact-floating,.sp-contact-inline{display:none}}
 `;
 
 export function renderContactLinks({ floating = false } = {}) {
-  const links = `<a class="sp-contact-whatsapp" href="${WHATSAPP_URL}" target="_blank" rel="noopener noreferrer" aria-label="Contacter Soutenance Pro sur WhatsApp au +212 680 241 471 (nouvel onglet)">${whatsappIcon}<span>WhatsApp</span></a><a class="sp-contact-instagram" href="${INSTAGRAM_URL}" target="_blank" rel="noopener noreferrer" aria-label="Contacter Soutenance Pro sur Instagram (nouvel onglet)">${instagramIcon}<span>Instagram</span></a>`;
+  const links = `<a class="sp-contact-whatsapp" href="${WHATSAPP_URL}" target="_blank" rel="noopener noreferrer" aria-label="Contacter Soutenance Pro sur WhatsApp au +212 680 241 471 (nouvel onglet)">${whatsappIcon}<span>WhatsApp</span></a><a class="sp-contact-instagram" href="${INSTAGRAM_URL}" target="_blank" rel="noopener noreferrer" aria-label="Contacter Soutenance Pro Academy sur Instagram (nouvel onglet)">${instagramIcon}<span>Instagram</span></a>`;
   return floating
     ? `<nav class="sp-contact-floating" aria-label="Contact Soutenance Pro">${links}</nav>`
     : `<nav class="sp-contact-inline" aria-label="Contacter Soutenance Pro">${links}<a class="sp-contact-email" href="${CONTACT_EMAIL_URL}" aria-label="Écrire à Soutenance Pro pour une question ou une collaboration"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span>${CONTACT_EMAIL}</span></a></nav>`;
@@ -47,6 +49,18 @@ export function installPublicContact() {
   const floating = document.querySelector('.sp-contact-floating');
   if (floating.dataset.positioned) return;
   floating.dataset.positioned = 'true';
+  // Keep the pricing and footer links accessible at any viewport or zoom.
+  if ('IntersectionObserver' in window) {
+    const visible = new Set();
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) visible.add(entry.target);
+        else visible.delete(entry.target);
+      }
+      floating.toggleAttribute('data-obscures-action', visible.size > 0);
+    });
+    document.querySelectorAll('#pricing .home-price-bottom, .home-footer, .plans-grid .site-button, .site-footer').forEach(node => observer.observe(node));
+  }
   const notice = document.getElementById('sp-notice');
   const updatePosition = () => {
     let clearance = 0;

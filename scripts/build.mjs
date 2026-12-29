@@ -16,6 +16,7 @@ import { renderHomeDiscovery } from './discovery.mjs';
 import { renderProductDemo, renderStartHub } from './start-hub.mjs';
 import { assertProductionConfiguration } from '../server/runtime-config.js';
 import { advertisingConfiguration, advertisingVerification, adsTxt } from './advertising.mjs';
+import { renderCheckout } from './checkout.mjs';
 import { renderPrivacy } from './privacy.mjs';
 assertProductionConfiguration();
 const production = process.env.VERCEL_ENV === 'production';
@@ -63,6 +64,8 @@ for(let n=1;n<=cataloguePageCount;n++)await page(pagePath(n),renderCataloguePage
 await page('/recherche',renderResearch(context));await page('/outils',renderTools(context));await page('/services',renderServices(context));await page('/tarifs',renderPricing(context));
 for(const t of toolDefinitions)await page('/outils/'+t.id,renderTool(t,context));
 for(const s of services)await page('/services/'+s.slug,renderService(s,context));
+await page('/checkout', renderCheckout());
+await copyFile('src/checkout.css','dist/assets/checkout.css');
 await writeFile('dist/assets/catalogue-index.json',JSON.stringify(searchEntries()));
 await buildTemplates('dist/modeles');
 // Allow crawlers to read the noindex meta tag on previews. Disallow would hide it.
@@ -85,7 +88,7 @@ await copyFile('public/library-reading-room.webp','dist/assets/library-reading-r
 await copyFile('public/favicon.svg','dist/assets/favicon.svg');
 await copyFile('public/share.png','dist/assets/share.png');
 await build({
-  entryPoints: { app: 'src/app.js', library: 'src/library.js',catalogue:'src/catalogue.js','research-tools':'src/research-tools.js','public-motion':'src/public-motion.js' }, outdir: 'dist/assets', bundle: true,
+  entryPoints: { checkout: 'src/checkout.js', app: 'src/app.js', library: 'src/library.js',catalogue:'src/catalogue.js','research-tools':'src/research-tools.js','public-motion':'src/public-motion.js' }, outdir: 'dist/assets', bundle: true,
   minify: true, splitting: true, format: 'esm', platform: 'browser',
   target: ['es2022'], entryNames: '[name]', chunkNames: 'chunk-[hash]',
   legalComments: 'eof'

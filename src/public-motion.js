@@ -1,3 +1,8 @@
+import { installPublicContact } from './contact.js';
+
+// Editorial pages already have their contact links rendered in the HTML.
+if (document.querySelector('.plans-grid')) installPublicContact();
+
 // Progressive enhancement: public content remains visible when motion is unavailable.
 const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)');
 const running = new Set();

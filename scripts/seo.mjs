@@ -1,6 +1,6 @@
 import { marked } from 'marked';
 import { pages } from '../content/catalog.mjs';
-import { contactStyles, renderInstagramContact } from '../src/contact.js';
+import { contactStyles, renderInstagramContact, INSTAGRAM_URL } from '../src/contact.js';
 import { guideAdvertising } from './advertising.mjs';
 
 export const escapeHtml = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -24,6 +24,8 @@ export function indexingMetadata(url, production) {
 export function metadata({ origin, production, path = '/', title, description, article = false, breadcrumbs = [], updatedAt, collection }) {
   const url = origin + path;
   const graph = [{ '@type': path === '/' ? 'WebSite' : collection ? 'CollectionPage' : article ? 'Article' : 'WebPage', '@id': url + '#page', url, name: title, ...(article ? {headline:title} : {}), description, inLanguage:'fr', ...(updatedAt ? {dateModified:updatedAt} : {}), ...(article ? {author:{'@type':'Organization',name:brand,url:origin+'/methode-editoriale'} } : {}) }];
+  if (path === '/') graph.push({ '@type':'Organization', '@id':origin+'/#organization',
+    name:'Soutenance Pro Academy', alternateName:brand, url:origin+'/', logo:origin+'/assets/brand-logo.jpg', sameAs:[INSTAGRAM_URL] });
   if (collection) graph.push({'@type':'ItemList',itemListElement:collection.map((item,i)=>({'@type':'ListItem',position:i+1,name:item.name,url:origin+item.path}))});
   if (breadcrumbs.length) graph.push({ '@type':'BreadcrumbList', itemListElement:breadcrumbs.map((b,i)=>({'@type':'ListItem',position:i+1,name:b.name,item:origin+b.path})) });
   return `${indexingMetadata(url, production)}
@@ -45,7 +47,7 @@ ${meta}${advertisingHead}<link rel="stylesheet" href="/assets/site.css"><link re
 <a class="skip-link" href="#contenu">Aller au contenu</a>
 <header class="site-header"><a class="site-brand" href="/" aria-label="Soutenance Pro, accueil">${logo}</a><nav aria-label="Navigation principale"><a href="/bibliotheque">Bibliothèque</a><a href="/guides">Guides</a><a href="/outils">Outils</a><a href="/services">Mon projet</a><a href="/etablissements">Établissements</a><a href="/tarifs">Tarifs</a></nav><a class="site-button compact" href="/accompagnement">Accompagnement personnalisé</a></header>
 ${content}
-<footer class="site-footer"><div><a class="site-brand" href="/">${logo}</a><p>Un espace pour ton projet, tes sources et ta soutenance.</p><p class="fine">Un service indépendant, sans affiliation revendiquée avec une école ou une université.</p>${renderInstagramContact()}</div><nav aria-label="Navigation de pied de page"><a href="/bibliotheque">Bibliothèque gratuite</a><a href="/etablissements">Consignes des établissements</a><a href="/pfe-ispits">PFE ISPITS</a><a href="/these-medecine">Thèse de médecine</a><a href="/memoire">Préparer un mémoire</a><a href="/guides">Par où commencer ?</a><a href="/recherche">Moteurs de recherche</a><a href="/outils">Outils gratuits</a><a href="/services">Modules et services</a><a href="/methode-editoriale">À propos et méthode</a><a href="/confidentialite">Confidentialité et cookies</a><a href="/#pricing">Offres et limites</a><a href="/#connexion">Se connecter</a></nav><p class="fine">© 2026 Soutenance Pro</p></footer>${renderInstagramContact({floating:true})}<script src="/assets/public-motion.js" type="module"></script></body></html>`;
+<footer class="site-footer"><div><a class="site-brand" href="/">${logo}</a><p>Un espace pour ton projet, tes sources et ta soutenance.</p><p class="fine">Un service indépendant, sans affiliation revendiquée avec une école ou une université.</p>${renderInstagramContact()}</div><nav aria-label="Navigation de pied de page"><a href="/bibliotheque">Bibliothèque gratuite</a><a href="/etablissements">Consignes des établissements</a><a href="/pfe-ispits">PFE ISPITS</a><a href="/these-medecine">Thèse de médecine</a><a href="/memoire">Préparer un mémoire</a><a href="/guides">Par où commencer ?</a><a href="/recherche">Moteurs de recherche</a><a href="/outils">Outils gratuits</a><a href="/services">Modules et services</a><a href="/fr/accompagnement">Accompagnement en France</a><a href="/formation-pfe">Formation PFE</a><a href="/methode-editoriale">À propos et méthode</a><a href="/confidentialite">Confidentialité et cookies</a><a href="/#pricing">Offres et limites</a><a href="/#connexion">Se connecter</a></nav><p class="fine">© 2026 Soutenance Pro</p></footer>${renderInstagramContact({floating:true})}<script src="/assets/public-motion.js" type="module"></script></body></html>`;
 }
 
 const card = p => `<a class="guide-card" href="/${p.slug}"><span class="eyebrow">${escapeHtml(p.category)}</span><h3>${escapeHtml(p.heading)}</h3><p>${escapeHtml(p.lead)}</p><span class="card-link">Lire le guide <span aria-hidden="true">→</span></span></a>`;

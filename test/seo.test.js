@@ -10,7 +10,7 @@ import { toolsPublicPaths } from '../scripts/tools-pages.mjs';
 import { pages,templateResources } from '../content/catalog.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const expected=[...publicPaths,...documentPublicPaths,...toolsPublicPaths];
+const expected=['/checkout',...publicPaths,...documentPublicPaths,...toolsPublicPaths];
 const indexable=[...publicPaths,...documentIndexPaths,...toolsPublicPaths];
 const templates = templateResources.map(resource=>resource.path);
 const file = path => root + 'dist/' + (path === '/' ? 'index.html' : path.slice(1) + '.html');
@@ -81,6 +81,8 @@ test('preview builds stay out of search; production exposes the library and all 
   for(const path of expected) {
     const html=readFileSync(file(path),'utf8');
     assert.ok(html.includes(`name="robots" content="${indexable.includes(path)?'index':'noindex'},follow"`),path);
+    assert.doesNotMatch(html,/instagram\.com\/soutenancepro\.co\//,path);
+    if(path==='/checkout')continue;
     assert.ok(html.includes(`rel="canonical" href="https://soutenancepro.com${path}"`),path);
     assert.equal([...html.matchAll(/<h1\b/g)].length,1,path);
     const title=html.match(/<title>(.*?)<\/title>/s)?.[1];
@@ -117,7 +119,12 @@ test('preview builds stay out of search; production exposes the library and all 
   const guideDirectory=read('guides.html').split('id="tous-les-guides"')[1];
   assert.ok(guideDirectory,'a complete guide directory supplements suggested steps');
   for(const page of pages)assert.ok(guideDirectory.includes(`href="/${page.slug}"`),'guide is discoverable: '+page.slug);
-  assert.doesNotMatch(read('sitemap.xml'), /bibliotheque\/document\//,'metadata notices are not promoted into search landing pages');
+  assert.equal(new Set(locations).size, locations.length, 'no duplicate URLs');
+  assert.ok(!locations.some(url=>url.includes('/checkout')), 'checkout is not a public search result');
+  assert.equal(locations.filter(url=>url.includes('/bibliotheque/document/')).length,documentPublicPaths.filter(path=>path.startsWith('/bibliotheque/document/')).length);
+  const checkout=read('checkout.html');
+  assert.match(checkout,/name="robots" content="noindex,follow"/);
+  assert.ok(existsSync(root+'dist/assets/checkout.js'));
   const recordPage=readFileSync(file(documentPublicPaths.find(path=>path.startsWith('/bibliotheque/document/'))),'utf8');
   assert.match(recordPage,/href="#mes-notes"/,'a document offers an on-site working step');
   const noteData=JSON.parse(recordPage.match(/<script type="application\/json" data-library-note-record>(.*?)<\/script>/s)[1]);

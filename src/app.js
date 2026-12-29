@@ -9,6 +9,7 @@ import { normalizeUsage, usageAfterGeneration, usageLimitReached } from './usage
 import { normalizeDocumentContent } from '../shared/document-format.js';
 import { sourceIdentity, normalizedDoi, halSourceUrl } from '../shared/source-identity.js';
 import { paymentReturnData, safeStripeUrl } from './billing-client.js';
+import { paidOffers, checkoutPath, checkoutState } from './offers.js';
 import './landing.js';
 
 const root = document.getElementById('workspace');
@@ -151,14 +152,24 @@ async function startBilling(action, plan) {
 
 function showPlans() {
   const panel = root.querySelector('#upgrade-panel'); if (!panel) return;
-  const offers = [
-    ['offre', 'Essentiel', 19, 5, 60, 'https://buy.stripe.com/4gM00k6ssetLeGr4TzbII0d'],
-    ['max', 'Signature', 29, 20, 150, 'https://buy.stripe.com/aFa9AU9EE3P741NbhXbII0c']
-  ];
-  const intro = state.billing.ready
-    ? 'Le paiement est associé à ton compte. Après confirmation, tu retrouves ici ton offre et son quota pour la période payée.'
-    : 'Choisis ton offre et règle ton abonnement sur Stripe. Après paiement, demande son activation sur WhatsApp avec l’email de ton compte ; elle intervient après vérification du paiement.';
-  panel.innerHTML = `<section class="sp-upgrade" aria-labelledby="upgrade-heading"><div class="sp-intro"><div><span class="sp-eyebrow">Plus de place pour ton projet</span><h2 id="upgrade-heading" tabindex="-1">Choisis ton rythme de travail</h2></div>${button('Fermer', 'close-plans', '', 'sp-link')}</div><p>${intro}</p><div class="sp-offer-grid">${offers.map(([id,name,price,projects,generations,link])=>`<article class="sp-offer ${id==='max'?'sp-offer-recommended':''}">${id==='max'?'<span class="sp-offer-badge">Recommandé</span>':''}<span class="sp-eyebrow">${name}</span><h3>${price} € <small>/ mois</small></h3><p>${projects} projets · ${generations} générations par période mensuelle</p>${state.billing.ready ? state.billing.canManage && !state.billing.canSubscribe ? button('Gérer mon abonnement', 'billing-portal', '', 'sp-button primary') : button('Choisir '+name, 'checkout', id, 'sp-button primary') : `<a class="sp-button ${id==='max'?'primary':''}" href="${link}" target="_blank" rel="noopener noreferrer">Choisir ${name}</a>`}</article>`).join('')}</div><p class="sp-muted">${state.billing.ready ? 'Les quotas des abonnements se renouvellent à chaque nouvelle période payée. Le quota gratuit se renouvelle au début du mois civil.' : `<a href="${WHATSAPP_URL}" target="_blank" rel="noopener noreferrer">Demander l’activation sur WhatsApp ↗</a>`}</p><p class="sp-muted">Tes documents restent accessibles quand ton quota est atteint.</p></section>`;
+  const subscribed = activePlan() !== 'Découverte' || (state.billing.canManage && !state.billing.canSubscribe);
+  const intro = subscribed
+    ? 'Un abonnement est déjà actif. Contacte notre équipe pour changer de formule sans payer deux fois.'
+    : 'Whop renouvelle ton abonnement tous les 30 jours. Après paiement, demande l’activation sur WhatsApp avec la référence du reçu et l’adresse e-mail de ton compte.';
+  const cards = paidOffers.map(({id,name,price,projects,generations}) => `
+    <article class="sp-offer ${id==='max'?'sp-offer-recommended':''}">
+      ${id==='max'?'<span class="sp-offer-badge">Recommandé</span>':''}
+      <span class="sp-eyebrow">${name}</span><h3>${price} € <small>/ mois</small></h3>
+      <p>${projects} projets · ${generations} générations par mois</p>
+      ${subscribed ? '' : `<a class="sp-button ${id==='max'?'primary':''}" href="${checkoutPath(id)}" target="_blank" rel="noopener noreferrer">Choisir ${name} ↗</a>`}
+    </article>`).join('');
+  panel.innerHTML = `<section class="sp-upgrade" aria-labelledby="upgrade-heading">
+    <div class="sp-intro"><div><span class="sp-eyebrow">Plus de place pour ton projet</span><h2 id="upgrade-heading" tabindex="-1">Choisis ton rythme de travail</h2></div>${button('Fermer', 'close-plans', '', 'sp-link')}</div>
+    <p>${intro}</p><div class="sp-offer-grid">${cards}</div>
+    ${state.billing.canManage ? button('Gérer mon abonnement', 'billing-portal', '', 'sp-button primary') : ''}
+    <p class="sp-muted"><a href="${WHATSAPP_URL}" target="_blank" rel="noopener noreferrer">${subscribed?'Contacter l’équipe':'Demander l’activation'} sur WhatsApp ↗</a></p>
+    <p class="sp-muted">Tes documents restent accessibles quand ton quota est atteint.</p>
+  </section>`;
   panel.hidden = false; panel.querySelector?.('#upgrade-heading')?.focus?.();
 }
 function renderAuth() {
@@ -193,8 +204,15 @@ function renderProjects() {
   const requestedLabel=Object.hasOwn(MODULES,requestedModule)?MODULES[requestedModule].label:null;
   shell(`<div class="sp-intro"><p>${requestedLabel ? `Tu as choisi « ${e(requestedLabel)} ». Ouvre un projet ou crée-en un pour continuer.` : 'Reprends ton travail ou démarre un nouveau projet.'}</p>${button('Nouveau projet','new-project','','sp-button primary')}</div>
     ${state.projects.length ? `<div class="sp-projects">${state.projects.map(p => `<article class="sp-card"><span class="sp-eyebrow">${e(p.profile.type || 'Projet académique')}</span><h2>${e(p.title)}</h2><p>${e(p.profile.university)} · ${e(p.profile.level)}</p><small>Modifié le ${date(p.updated_at)}</small>${button('Ouvrir le projet','open-project',p.id,'sp-button primary')}</article>`).join('')}</div>` : '<div class="sp-empty"><h2>Ton premier projet commence ici.</h2><p>Renseigne ton sujet et les consignes de ton établissement. Tu pourras ensuite construire le plan et rechercher tes sources.</p></div>'}`);
-  const requestedPlan=new URLSearchParams(location.search).get('offre');
-  if(['offre','max'].includes(requestedPlan))showPlans();
+  const {offer: requestedPlan} = checkoutState(location.search);
+  if (requestedPlan && !paymentReturnData(location.search) && !accessToken) {
+    window.history.replaceState(null,'','/#workspace');
+    if (activePlan() === 'Découverte' && !state.billing.canManage) {
+      location.assign(checkoutPath(requestedPlan.id));
+      return;
+    }
+    showPlans();
+  }
   void confirmPaymentReturn();
   void redeemAccessPass();
 }

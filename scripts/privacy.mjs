@@ -34,7 +34,7 @@ export function renderPrivacy(context) {
 <p>Tu peux exporter tes fiches pour en garder une copie. Effacer les données du site dans les réglages du navigateur supprime les notes et sélections locales ; changer d’appareil ne les transfère pas. Les fichiers déjà téléchargés restent dans l’emplacement où tu les as enregistrés.</p>
 
 <h2>Payer une offre</h2>
-<p>Le paiement s’effectue sur une page externe Stripe. Les informations de carte sont saisies auprès de Stripe, pas dans les formulaires de projet Soutenance Pro. Les informations relatives à l’offre et à l’activation de l’accès servent à gérer ton compte. Selon le parcours de paiement utilisé, des identifiants et statuts de paiement ou d’abonnement peuvent être associés à ce compte.</p>
+<p>Whop traite le paiement des nouvelles offres sur sa page sécurisée. Soutenance Pro ne collecte aucune donnée de carte dans ses formulaires. Si tu demandes l’activation par WhatsApp, nous utilisons la référence du reçu et ton adresse e-mail pour vérifier le paiement et retrouver ton compte. Ne communique jamais de données bancaires par message. Les informations relatives à l’offre et à l’activation de l’accès servent à gérer ton compte. Selon le parcours de paiement utilisé, des identifiants et statuts de paiement ou d’abonnement peuvent être associés à ce compte.</p>
 
 <h2>Publicité Google AdSense</h2>
 <p>Des publicités Google AdSense pourront être proposées sur certaines ressources publiques après leur activation. La présence de cette information ne signifie pas que la publicité est déjà active sur la page que tu consultes.</p>
